@@ -436,12 +436,17 @@ end)
 hook.Add("PlayerSetModel", "weaponsets_PlayerSetModel", function(ply)
     weaponset = ply:GetWeaponSet()
     local tbl = WEAPONSETS:LoadFromFile(weaponset)
-    ply:SetModel( tbl.model )
+    if tbl.usemodel == true then
+        ply:SetModel( tbl.model )
+    else
+        player_manager.RunClass(ply, "SetModel")
+    end
     --local playermodel = player_manager.TranslateToPlayerModelName( ply:GetModel() )
    -- local handmodel = player_manager.TranslatePlayerHands( playermodel )
     --ply:SetHands( handmodel )
-    return (true)
+    return true
 end)
+
 -- Init hook
 hook.Add("Initialize", "weaponsets_Initialize", function()
     WEAPONSETS:Upgrade()

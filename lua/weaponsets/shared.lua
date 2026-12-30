@@ -32,6 +32,7 @@ local emptySet = {
     blood = -10,
     friction = -1.0,
     scale = 1,
+    usemodel = false,
     model = "",
     set = {}
 }
@@ -55,7 +56,8 @@ local validateKeyFuncs = {
     opacity = tonumber,
     blood = tonumber,
     friction = tonumber,
-    scale = tonumber
+    scale = tonumber,
+    usemodel = tobool
 }
 
 function WEAPONSETS:ValidateWeaponSet(name, tbl)

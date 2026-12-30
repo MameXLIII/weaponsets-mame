@@ -362,14 +362,24 @@ function WEAPONSETS:OpenEditMenu(name, tbl)
     bloodCombo.DataChanged = function(_, data)
         tbl.blood = data
     end
+
+        -- Use model row
+    local plyRow5 = plyProp:CreateRow("Other", "Enforce player model")
+    plyRow5:Setup("Boolean")
+    plyRow5:SetValue(tbl.usemodel == true and 1 or 0)
+
+    plyRow5.DataChanged = function(_, val)
+        tbl.usemodel = val
+    end
+
     -- Give Model Name
     local plyRow4 = plyProp:CreateRow("Other", "Model Name")
     plyRow4:Setup("String")
-    plyRow4:SetText(tbl.model)
 
     plyRow4.DataChanged = function(_, val)
         tbl.model = val
     end
+
     ----------------[[ SAVE BUTTON ]]----------------
     local bt4 = vgui.Create("DButton", f)
     bt4:SetText("Save and exit")
